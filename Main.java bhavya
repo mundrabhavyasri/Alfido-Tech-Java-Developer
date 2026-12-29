@@ -1,0 +1,50 @@
+
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.IOException;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        String fileName = "student.txt";
+
+        // Writing data into file
+        try {
+            FileWriter writer = new FileWriter(fileName);
+
+            writer.write("Student Management System\n");
+            writer.write("Name: Bhavyasri\n");
+            writer.write("Roll Number: 25491A051W\n");
+            writer.write("Course: B.Tech CSE\n");
+            writer.write("Task: File Handling in Java\n");
+
+            writer.close();
+
+            System.out.println("Data written successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Writing Error: " + e.getMessage());
+        }
+
+        // Reading data from file
+        try {
+            FileReader reader = new FileReader(fileName);
+            BufferedReader br = new BufferedReader(reader);
+
+            String line;
+
+            System.out.println("\nReading File Data:");
+
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            br.close();
+
+        } catch (IOException e) {
+            System.out.println("Reading Error: " + e.getMessage());
+        }
+    }
+}
